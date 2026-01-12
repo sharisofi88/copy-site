@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Финтех</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #E5E7FE;
+            color: #333;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            padding: 60px 40px 0 40px;
+            text-align: center;
+        }
+
+        .logo-svg {
+            width: 280px;
+            height: auto;
+        }
+
+        .center-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 40px;
+            transform: translateY(-50px);
+        }
+
+        .subtitle {
+            font-size: 72px;
+            line-height: 1.2;
+            margin-bottom: 40px;
+            font-weight: 400;
+            letter-spacing: 2px;
+        }
+
+        .technology-text {
+            color: #000000;
+            display: block;
+        }
+
+        .heart-text {
+            color: rgb(117, 79, 236);
+            display: block;
+        }
+
+        .description {
+            font-size: 24px;
+            line-height: 1.6;
+            margin-bottom: 50px;
+            max-width: 800px;
+            font-weight: 400;
+            color: #333;
+        }
+
+        .heart-section {
+            margin-top: 60px;
+        }
+
+        .heart-icon {
+            width: 250px;
+            height: 250px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .heart-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: #ff5252;
+        }
+
+        /* Стили для секций с карточками */
+        .cards-wrapper {
+            position: relative;
+            height: 1100vh; /* 100vh × 11 карточек */
+        }
+
+        .card-section {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 40px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #8A2BE2 0%, #6A11CB 100%);
+            border-radius: 40px;
+            padding: 60px;
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            box-shadow: 0 20px 60px rgba(106, 17, 203, 0.3);
+            color: white;
+            text-align: center;
+        }
+
+        .card-1 {
+            position: relative;
+            z-index: 2;
+        }
+
+        .additional-card {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 40px;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .additional-card.visible {
+            position: sticky;
+            top: 0;
+            opacity: 1;
+            transform: translateY(0);
+            z-index: 3;
+        }
+
+        .additional-card .card {
+            margin: 0 auto;
+        }
+
+        /* Убрали класс empty-card и добавили полноразмерную структуру */
+        .empty-card-content {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .empty-card-header {
+            width: 100%;
+            text-align: center;
+        }
+
+        .empty-card-title {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .empty-card-subtitle {
+            font-size: 32px;
+            font-weight: 400;
+            line-height: 1.3;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .empty-card-description {
+            font-size: 20px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+        }
+
+        .empty-card-body {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            width: 100%;
+        }
+
+        .empty-card-text {
+            flex: 1;
+            max-width: 500px;
+            text-align: left;
+        }
+
+        .empty-card-highlight {
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .empty-card-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+        }
+
+        .empty-card-image-placeholder {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+        }
+
+        .card-header {
+            width: 100%;
+        }
+
+        .card-title {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .card-subtitle {
+            font-size: 32px;
+            font-weight: 400;
+            line-height: 1.3;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .card-description {
+            font-size: 20px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+        }
+
+        .card-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            width: 100%;
+        }
+
+        .card-text {
+            flex: 1;
+            max-width: 500px;
+            text-align: left;
+        }
+
+        .card-highlight {
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .phone-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .phone-image img {
+            max-width: 400px;
+            width: 100%;
+            height: auto;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        /* Стили для второй карточки */
+        .card-2 .card-title {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .card-2 .card-subtitle {
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+
+        .card-2 .card-divider {
+            height: 2px;
+            background: rgba(255, 255, 255, 0.3);
+            margin: 30px 0;
+            width: 100%;
+        }
+
+        .card-2 .card-features {
+            text-align: left;
+            width: 100%;
+        }
+
+        .card-2 .feature-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .card-2 .feature-description {
+            font-size: 18px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 25px;
+        }
+
+        .card-2 .feature-list {
+            font-size: 16px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Анимация появления */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .logo { animation-delay: 0.1s; }
+        .subtitle { animation-delay: 0.3s; }
+        .description { animation-delay: 0.5s; }
+        .heart-section { animation-delay: 0.7s; }
+
+        /* Анимация сердца */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .heartbeat {
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header {
+                padding: 40px 20px 0 20px;
+            }
+
+            .center-content {
+                padding: 0 20px;
+                transform: translateY(-30px);
+            }
+
+            .logo-svg {
+                width: 240px;
+            }
+
+            .subtitle {
+                font-size: 54px;
+                margin-bottom: 30px;
+            }
+
+            .description {
+                font-size: 20px;
+                margin-bottom: 40px;
+            }
+
+            .heart-section {
+                margin-top: 50px;
+            }
+
+            .heart-icon {
+                width: 200px;
+                height: 200px;
+            }
+
+            .card-section {
+                padding: 60px 20px;
+            }
+
+            .card {
+                padding: 40px;
+                border-radius: 30px;
+                gap: 25px;
+            }
+
+            .card-content {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .card-text {
+                text-align: center;
+                max-width: 100%;
+            }
+
+            .card-title {
+                font-size: 36px;
+            }
+
+            .card-subtitle {
+                font-size: 24px;
+            }
+
+            .phone-image img {
+                max-width: 300px;
+            }
+
+            .card-2 .card-title {
+                font-size: 32px;
+            }
+
+            .card-2 .card-subtitle {
+                font-size: 20px;
+            }
+
+            .empty-card-title {
+                font-size: 36px;
+            }
+
+            .empty-card-subtitle {
+                font-size: 24px;
+            }
+
+            .empty-card-body {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .empty-card-text {
+                text-align: center;
+                max-width: 100%;
+            }
+
+            .empty-card-image {
+                min-height: 300px;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 30px 20px 0 20px;
+            }
+
+            .center-content {
+                transform: translateY(-20px);
+            }
+
+            .subtitle {
+                font-size: 42px;
+            }
+            
+            .logo-svg {
+                width: 200px;
+            }
+            
+            .description {
+                font-size: 18px;
+            }
+            
+            .heart-icon {
+                width: 180px;
+                height: 180px;
+            }
+
+            .card {
+                padding: 30px 20px;
+                border-radius: 20px;
+            }
+
+            .card-title {
+                font-size: 28px;
+            }
+
+            .card-subtitle {
+                font-size: 20px;
+            }
+
+            .phone-image img {
+                max-width: 250px;
+            }
+
+            .card-2 .card-title {
+                font-size: 24px;
+            }
+
+            .card-2 .card-subtitle {
+                font-size: 18px;
+            }
+
+            .empty-card-title {
+                font-size: 28px;
+            }
+
+            .empty-card-subtitle {
+                font-size: 20px;
+            }
+
+            .empty-card-image {
+                min-height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Первая секция -->
+    <section class="section">
+        <div class="header">
+            <div class="logo fade-in">
+                <img src="https://static.tildacdn.com/tild6533-3066-4665-a263-366461313133/Group_2085660929.svg" alt="Финтех" class="logo-svg">
+            </div>
+        </div>
+
+        <div class="center-content">
+            <div class="subtitle fade-in">
+                <span class="technology-text">ТЕХНОЛОГИИ</span>
+                <span class="heart-text">ОТ ВСЕГО СЕРДЦА</span>
+            </div>
+
+            <p class="description fade-in">
+                МТС Финтех создаёт технологии, которые понимают вас.<br>
+                Познакомьтесь со всеми — это будет идеальный матч
+            </p>
+
+            <div class="heart-section fade-in">
+                <div class="heart-icon heartbeat">
+                    <svg width="250" height="250" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z" fill="#ff5252"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контейнер для карточек -->
+    <div class="cards-wrapper">
+        <!-- Первая карточка -->
+        <section class="card-section">
+            <div class="card card-1 fade-in">
+                <div class="card-header">
+                    <h1 class="card-title">Добро Pay</h1>
+                    <h2 class="card-subtitle">Округляю на счастье</h2>
+                    <p class="card-description">
+                        Каждая ваша покупка помогает детям-сиротам
+                    </p>
+                </div>
+                
+                <div class="card-content">
+                    <div class="card-text">
+                        <p class="card-highlight">
+                            Поддержим детей вместе<br>
+                            На сайте и в приемнике МТС Вашего личного подключения вы округляете покупку до 10 ₽.<br>
+                            Дельта автоматически отправится в фонд «Волонтёры в помощь детям-сиротам»
+                        </p>
+                    </div>
+                    
+                    <div class="phone-image">
+                        <img src="https://optim.tildacdn.com/tild3534-6138-4265-a465-646137333534/-/cover/416x475/center/center/-/format/webp/KV1.png.webp" alt="Добро Pay">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Вторая карточка -->
+        <div class="additional-card card-2 fade-in">
+            <div class="card">
+                <div class="card-header">
+                    <h1 class="card-title">Симка. Получила силу банковской карты</h1>
+                    <h2 class="card-subtitle">Разговаривайте и платите бесконтактно</h2>
+                </div>
+                
+                <div class="card-content">
+                    <div class="card-text">
+                        <div class="card-features">
+                            <h3 class="feature-title">Встроили банковскую карту в симку МТС</h3>
+                            <p class="feature-description">
+                                Покайщит тем, кто служит по оплате Африки, а ещё возвращаем компанию, телефонов
+                            </p>
+                            
+                            <div class="card-divider"></div>
+                            
+                            <p class="feature-list">
+                                Можно добавить<br>
+                                и кредитку, и дебетовую<br>
+                                и даже оба сразу, вот как, а готовить карта можно будет через специальное приложение
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="phone-image">
+                        <img src="https://static.tildacdn.com/tild6532-3037-4362-b538-386435383335/KV2.png" alt="Симка МТС">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Пустые карточки 3-10 с такой же структурой как первые две -->
+        <div class="additional-card card-3 fade-in">
+            <div class="card">
+                <div class="empty-card-content">
+                    <div class="empty-card-header">
+                        <h1 class="empty-card-title">Карточка 3</h1>
+                        <h2 class="empty-card-subtitle">Заголовок и подзаголовок</h2>
+                        <p class="empty-card-description">
+                            Описание карточки
+                        </p>
+                    </div>
+                    
+                    <div class="empty-card-body">
+                        <div class="empty-card-text">
+                            <p class="empty-card-highlight">
+                                Основной текст карточки<br>
+                                с описанием функционала<br>
+                                и преимуществ
+                            </p>
+                        </div>
+                        
+                        <div class="empty-card-image">
+                            <div class="empty-card-image-placeholder">
+                                Изображение<br>
+                                (400×400px)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="additional-card card-4 fade-in">
+            <div class="card">
+                <div class="empty-card-content">
+                    <div class="empty-card-header">
+                        <h1 class="empty-card-title">Карточка 4</h1>
+                        <h2 class="empty-card-subtitle">Заголовок и подзаголовок</h2>
+                        <p class="empty-card-description">
+                            Описание карточки
+                        </p>
+                    </div>
+                    
+                    <div class="empty-card-body">
+                        <div class="empty-card-text">
+                            <p class="empty-card-highlight">
+                                Основной текст карточки<br>
+                                с описанием функционала<br>
+                                и преимуществ
+                            </p>
+                        </div>
+                        
+                        <div class="empty-card-image">
+                            <div class="empty-card-image-placeholder">
+                                Изображение<br>
+                                (400×400px)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="additional-card card-5 fade-in">
+            <div class="card">
+                <div class="empty-card-content">
+                    <div class="empty-card-header">
+                        <h1 class="empty-card-title">Карточка 5</h1>
+                        <h2 class="empty-card-subtitle">Заголовок и подзаголовок</h2>
+                        <p class="empty-card-description">
+                            Описание карточки
+                        </p>
+                    </div>
+                    
+                    <div class="empty-card-body">
+                        <div class="empty-card-text">
+                            <p class="empty-card-highlight">
+                                Основной текст карточки<br>
+                                с описанием функционала<br>
+                                и преимуществ
+                            </p>
+                        </div>
+                        
+                        <div class="empty-card-image">
+                            <div class="empty-card-image-placeholder">
+                                Изображение<br>
+                                (400×400px)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="additional-card card-6 fade-in">
+            <div class="card">
+                <div class="empty-card-content">
+                    <div class="empty-card-header">
+                        <h1 class="empty-card-title">Карточка 6</h1>
+                        <h2 class="empty-card-subtitle">Заголовок и подзаголовок</h2>
+                        <p class="empty-card-description">
+                            Описание карточки
+                        </p>
+                    </div>
+                    
+                    <div class="empty-card-body">
+                        <div class="empty-card-text">
+                            <p class="empty-card-highlight">
+                                Основной текст карточки<br>
+                                с описанием функционала<br>
+                                и преимуществ
+                            </p>
+                        </div>
+                        
+                        <div class="empty-card-image">
+                            <div class="empty-card-image-placeholder">
+                                Изображение<br>
+                                (400×400px)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="additional-card card-7 fade-in">
+            <div class="card">
+                <div class="empty-card-content">
+                    <div class="empty-card-header">
+                        <h1 class="empty-card-title">Карточка 7</h1>
+                        <h2 class="empty-card-subtitle">Заголовок и подзаголовок</h2>
+                        <p class="empty-card-description">
+                            Описание карточки
+                        </p>
+                    </div>
+                    
+                    <div class="empty-card-body">
+                        <div class="empty-card-text">
+                            <p class="empty-card-highlight">
+                                Основной текст карточки<br>
+                                с описанием функционала<br>
+                                и преимуществ
+                            </p>
+                        </div>
+                        
+                        <div class="empty-card-image">
+                            <div class="empty-card-image-placeholder">
+                                Изображение<br>
+                                (400×400px)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="additional-card card-8 fade-in">
+            <div class="card">
+                <div class="empty-card-content">
+                    <div class="empty-card-header">
+                        <h1 class="empty-card-title">Карточка 8</h1>
+                        <h2 class="empty-card-subtitle">Заголовок и подзаголовок</h2>
+                        <p class="empty-card-description">
+                            Описание карточки
+                        </p>
+                    </div>
+                    
+                    <div class="empty-card-body">
+                        <div class="empty-card-text">
+                            <p class="empty-card-highlight">
+                                Основной текст карточки<br>
+                                с описанием функционала<br>
+                                и преимуществ
+                            </p>
+                        </div>
+                        
+                        <div class="empty-card-image">
+                            <div class="empty-card-image-placeholder">
+                                Изображение<br>
+                                (400×400px)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="additional-card card-9 fade-in">
+            <div class="card">
+                <div class="empty-card-content">
+                    <div class="empty-card-header">
+                        <h1 class="empty-card-title">Карточка 9</h1>
+                        <h2 class="empty-card-subtitle">Заголовок и подзаголовок</h2>
+                        <p class="empty-card-description">
+                            Описание карточки
+                        </p>
+                    </div>
+                    
+                    <div class="empty-card-body">
+                        <div class="empty-card-text">
+                            <p class="empty-card-highlight">
+                                Основной текст карточки<br>
+                                с описанием функционала<br>
+                                и преимуществ
+                            </p>
+                        </div>
+                        
+                        <div class="empty-card-image">
+                            <div class="empty-card-image-placeholder">
+                                Изображение<br>
+                                (400×400px)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="additional-card card-10 fade-in">
+            <div class="card">
+                <div class="empty-card-content">
+                    <div class="empty-card-header">
+                        <h1 class="empty-card-title">Карточка 10</h1>
+                        <h2 class="empty-card-subtitle">Заголовок и подзаголовок</h2>
+                        <p class="empty-card-description">
+                            Описание карточки
+                        </p>
+                    </div>
+                    
+                    <div class="empty-card-body">
+                        <div class="empty-card-text">
+                            <p class="empty-card-highlight">
+                                Основной текст карточки<br>
+                                с описанием функционала<br>
+                                и преимуществ
+                            </p>
+                        </div>
+                        
+                        <div class="empty-card-image">
+                            <div class="empty-card-image-placeholder">
+                                Изображение<br>
+                                (400×400px)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Анимация появления элементов
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(element => {
+                element.style.opacity = '0';
+            });
+            
+            setTimeout(() => {
+                elements.forEach(element => {
+                    element.style.opacity = '1';
+                });
+            }, 100);
+
+            // Анимация наложения карточек
+            const additionalCards = document.querySelectorAll('.additional-card');
+            const cardsWrapper = document.querySelector('.cards-wrapper');
+            
+            let animationFrameId;
+            
+            function handleScroll() {
+                if (animationFrameId) {
+                    cancelAnimationFrame(animationFrameId);
+                }
+                
+                animationFrameId = requestAnimationFrame(function() {
+                    const rect = cardsWrapper.getBoundingClientRect();
+                    const windowHeight = window.innerHeight;
+                    const totalHeight = cardsWrapper.offsetHeight;
+                    
+                    // Прогресс скролла от 0 до 1
+                    const scrollProgress = Math.max(0, Math.min(1, 
+                        (windowHeight - rect.top) / totalHeight
+                    ));
+                    
+                    // Активируем карточки в зависимости от прогресса скролла
+                    additionalCards.forEach((card, index) => {
+                        const cardThreshold = (index + 1) / (additionalCards.length + 1);
+                        
+                        if (scrollProgress > cardThreshold) {
+                            card.classList.add('visible');
+                        } else {
+                            card.classList.remove('visible');
+                        }
+                    });
+                });
+            }
+            
+            window.addEventListener('scroll', handleScroll, { passive: true });
+            window.addEventListener('resize', handleScroll, { passive: true });
+            
+            // Инициализация при загрузке
+            handleScroll();
+        });
+    </script>
+</body>
+</html>
